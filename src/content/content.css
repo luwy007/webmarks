@@ -1,0 +1,14 @@
+/* ─── Token stats watcher inline badge ──────────────────────────────────── */
+
+.cost-calculator-badge {
+  display: inline-block;
+  margin: 4px 6px 4px 0;
+  padding: 2px 10px;
+  border: 1px dashed rgba(128, 128, 128, 0.6);
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.12);
+  color: #e5484d;
+  font: 700 12px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: nowrap;
+  user-select: none;
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <h1>Settings</h1>
+
+        <h2>Token 统计探测网站</h2>
+        <p class="hint">
+          命中这些网站时，插件会自动提取页面上形如 <code>20.5k prefill · 23.6k cached · 163 decode</code> 的信息条，并在每条信息原文位置下方展示按单价计算的 total_cost。每行一个网站规则，支持 <code>*</code> 通配符；留空表示关闭。
+        </p>
+        <textarea id="tokenStatsSitePatterns" class="textarea textarea--compact" spellcheck="false" placeholder="例如：&#10;*.dev.kimi.team&#10;kimi-debug.example.com"></textarea>
+        <p class="hint">
+          单价单位为「每 100 万 tokens」。total_cost = (prefill 单价 × prefill tokens + cache 单价 × cached tokens + decode 单价 × decode tokens) / 1000000。
+        </p>
+        <label class="field field--compact">
+          <span>prefill price</span>
+          <input id="tokenStatsPrefillPrice" type="number" min="0" step="any" placeholder="0" />
+        </label>
+        <label class="field field--compact">
+          <span>cache price</span>
+          <input id="tokenStatsCachePrice" type="number" min="0" step="any" placeholder="0" />
+        </label>
+        <label class="field field--compact">
+          <span>decode price</span>
+          <input id="tokenStatsDecodePrice" type="number" min="0" step="any" placeholder="0" />
+        </label>
+        <div class="actions">
+          <button id="saveTokenStatsSitePatterns" type="button">保存探测设置</button>
+          <button id="resetTokenStatsSitePatterns" type="button" class="button-secondary">清空</button>
+          <span id="tokenStatsSitePatternsStatus" class="status"></span>
+        </div>
+      </section>
+    </main>
+    <script src="./settings.js"></script>
+  </body>
+</html>

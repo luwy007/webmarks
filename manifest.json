@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Cost Calculator",
+  "version": "0.2.0",
+  "version_name": "0.2.0-dev",
+  "description": "Detect prefill / cached / decode token stats on configured sites and show the computed total cost inline.",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file:///*"
+      ],
+      "js": [
+        "src/content/content.js"
+      ],
+      "css": [
+        "src/content/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Cost Calculator",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    },
+    "default_popup": "src/popup/popup.html"
+  },
+  "options_page": "src/pages/settings.html"
+}
